@@ -26,7 +26,7 @@ const projects = [
 
 <section id="projects" class="section">
   <div class="container">
-    <h2>Projects</h2>
+    <h2><span class="prompt">&gt;</span> projects</h2>
     <div class="projects__grid">
       {projects.map((project) => <ProjectCard {...project} />)}
     </div>
@@ -34,6 +34,10 @@ const projects = [
 </section>
 
 <style>
+  .prompt {
+    color: var(--color-accent);
+  }
+
   .projects__grid {
     margin-top: 2rem;
     display: grid;

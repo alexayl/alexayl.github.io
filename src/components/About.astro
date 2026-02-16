@@ -3,7 +3,7 @@
 
 <section id="about" class="section">
   <div class="container">
-    <h2>About</h2>
+    <h2><span class="prompt">&gt;</span> alexayl<span class="cursor">_</span></h2>
     <p class="about__text">
       Software engineer who builds things on the internet. Interested in systems,
       developer tools, and making the web a little weirder. Currently shipping code
@@ -13,10 +13,21 @@
 </section>
 
 <style>
+  .prompt {
+    color: var(--color-accent);
+  }
+
+  .cursor {
+    animation: blink 1s step-end infinite;
+    color: var(--color-accent);
+  }
+
   .about__text {
     margin-top: 2rem;
-    max-width: 60ch;
-    font-size: 1.25rem;
+    max-width: 52ch;
+    font-size: 1.2rem;
     line-height: 1.7;
+    color: var(--color-text);
+    font-weight: 500;
   }
 </style>

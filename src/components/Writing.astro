@@ -8,7 +8,7 @@ const posts = (await getCollection('writing')).sort(
 
 <section id="writing" class="section">
   <div class="container">
-    <h2>Writing</h2>
+    <h2><span class="prompt">&gt;</span> writing</h2>
     <ul class="writing__list">
       {posts.map((post) => (
         <li class="writing__item">
@@ -30,6 +30,10 @@ const posts = (await getCollection('writing')).sort(
 </section>
 
 <style>
+  .prompt {
+    color: var(--color-accent);
+  }
+
   .writing__list {
     margin-top: 2rem;
     list-style: none;
@@ -45,8 +49,20 @@ const posts = (await getCollection('writing')).sort(
     grid-template-rows: auto auto;
     gap: 0.25rem 2rem;
     padding: 1.5rem 0;
+    padding-left: 1.5rem;
     color: var(--color-text);
     transition: background 0.1s;
+    position: relative;
+  }
+
+  .writing__item a::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    color: var(--color-accent);
+    opacity: 0;
+    transition: opacity 0.1s;
   }
 
   .writing__item a:hover {
@@ -55,16 +71,18 @@ const posts = (await getCollection('writing')).sort(
     text-decoration: none;
   }
 
+  .writing__item a:hover::before {
+    opacity: 1;
+  }
+
   .writing__title {
-    font-family: var(--font-mono);
     font-weight: 700;
     font-size: 1.125rem;
   }
 
   .writing__date {
-    font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--color-warm);
     grid-row: 1;
     grid-column: 2;
   }

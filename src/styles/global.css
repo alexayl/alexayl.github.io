@@ -1,15 +1,28 @@
 /* === Design Tokens === */
 :root {
   --color-bg: #f4f1eb;
-  --color-text: #2c2c2c;
-  --color-accent: #2d6a4f;
-  --color-accent-light: rgba(45, 106, 79, 0.1);
-  --color-muted: #8a8578;
-  --color-border: #d4cfc6;
+  --color-text: #1a1a1a;
+  --color-accent: #1a7a4a;
+  --color-accent-light: rgba(26, 122, 74, 0.08);
+  --color-warm: #b45309;
+  --color-muted: #6b6560;
+  --color-border: #c9c3b8;
+  --color-bg-raised: #eae7e0;
   --font-mono: "Courier New", Courier, monospace;
   --font-body: system-ui, -apple-system, sans-serif;
   --border: 1px solid var(--color-border);
   --section-padding: 6rem 2rem;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #2c2418;
+  --color-text: #d4cfc8;
+  --color-accent: #6ab87a;
+  --color-accent-light: rgba(106, 184, 122, 0.1);
+  --color-warm: #c9943a;
+  --color-muted: #8a8279;
+  --color-border: #4a4035;
+  --color-bg-raised: #3a3028;
 }
 
 /* === Reset === */
@@ -30,7 +43,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -55,6 +68,12 @@ h1 { font-size: clamp(3rem, 8vw, 6rem); }
 h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 h3 { font-size: 1.5rem; }
 
+/* === Animations === */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 /* === Utilities === */
 .container {
   max-width: 1200px;
@@ -67,21 +86,44 @@ h3 { font-size: 1.5rem; }
   border-bottom: var(--border);
 }
 
-/* === Tag / Pill === */
+/* === Tag / Flag === */
 .tag {
   display: inline-block;
-  border: 1px solid var(--color-accent);
-  padding: 0.15rem 0.5rem;
-  font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-family: var(--font-mono);
   letter-spacing: 0.05em;
   color: var(--color-accent);
+  background: var(--color-accent-light);
+  border: 1px solid var(--color-accent);
+  padding: 0.2rem 0.5rem;
+}
+
+
+/* === Button / Action Link === */
+.btn {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 0.4rem 0.85rem;
+  transition: background 0.1s, color 0.1s, transform 0.1s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 /* === Prose (for blog posts) === */
 .prose {
-  max-width: 72ch;
-  font-size: 1.125rem;
+  max-width: 65ch;
+  font-size: 1rem;
   line-height: 1.8;
 }
 
@@ -103,13 +145,12 @@ h3 { font-size: 1.5rem; }
 }
 
 .prose code {
-  font-family: var(--font-mono);
   background: var(--color-accent-light);
   padding: 0.15rem 0.4rem;
 }
 
 .prose pre {
-  background: #eae7e0;
+  background: var(--color-bg-raised);
   border: var(--border);
   padding: 1.5rem;
   overflow-x: auto;
@@ -122,7 +163,7 @@ h3 { font-size: 1.5rem; }
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-warm);
   padding-left: 1rem;
   font-style: italic;
   margin-bottom: 1.25rem;
