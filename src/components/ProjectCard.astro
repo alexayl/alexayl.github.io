@@ -2,19 +2,19 @@
 interface Props {
   title: string;
   description: string;
-  tech: string[];
+  image: string;
   github?: string;
   demo?: string;
 }
 
-const { title, description, tech, github, demo } = Astro.props;
+const { title, description, image, github, demo } = Astro.props;
 ---
 
 <article class="card">
   <h3 class="card__title">{title}</h3>
   <p class="card__desc">{description}</p>
-  <div class="card__tech">
-    {tech.map((t) => <span class="tag">{t.toLowerCase()}</span>)}
+  <div class="card__image">
+    <img src={image} alt={title} loading="lazy" />
   </div>
   <div class="card__links">
     {github && <a href={github} target="_blank" rel="noopener noreferrer" class="btn">github</a>}
@@ -37,18 +37,25 @@ const { title, description, tech, github, demo } = Astro.props;
     border-color: var(--color-accent);
   }
 
+  .card__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: var(--border);
+  }
+
+  .card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .card__title {
     font-weight: 700;
   }
 
   .card__desc {
     flex: 1;
-  }
-
-  .card__tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
   }
 
   .card__links {
