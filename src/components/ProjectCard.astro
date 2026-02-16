@@ -1,0 +1,59 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tech: string[];
+  github?: string;
+  demo?: string;
+}
+
+const { title, description, tech, github, demo } = Astro.props;
+---
+
+<article class="card">
+  <h3 class="card__title">{title}</h3>
+  <p class="card__desc">{description}</p>
+  <div class="card__tech">
+    {tech.map((t) => <span class="tag">{t}</span>)}
+  </div>
+  <div class="card__links">
+    {github && <a href={github} target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>}
+    {demo && <a href={demo} target="_blank" rel="noopener noreferrer">Demo &rarr;</a>}
+  </div>
+</article>
+
+<style>
+  .card {
+    border: var(--border);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.1s;
+  }
+
+  .card:hover {
+    background: var(--color-accent-light);
+  }
+
+  .card__title {
+    font-family: var(--font-mono);
+  }
+
+  .card__desc {
+    flex: 1;
+  }
+
+  .card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .card__links {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; {year} Alex Ayl</span>
+    <a href="https://github.com/alexayl" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 2rem 0;
+  }
+
+  .footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+</style>

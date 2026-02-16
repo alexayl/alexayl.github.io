@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+---
+
+<section id="writing" class="section">
+  <div class="container">
+    <h2>Writing</h2>
+    <ul class="writing__list">
+      {posts.map((post) => (
+        <li class="writing__item">
+          <a href={`/writing/${post.id}`}>
+            <span class="writing__title">{post.data.title}</span>
+            <span class="writing__desc">{post.data.description}</span>
+            <time class="writing__date" datetime={post.data.date.toISOString()}>
+              {post.data.date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .writing__list {
+    margin-top: 2rem;
+    list-style: none;
+  }
+
+  .writing__item {
+    border-bottom: var(--border);
+  }
+
+  .writing__item a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    color: var(--color-text);
+    transition: background 0.1s;
+  }
+
+  .writing__item a:hover {
+    background: var(--color-accent-light);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .writing__title {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .writing__date {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .writing__desc {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+    opacity: 0.7;
+  }
+</style>

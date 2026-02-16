@@ -1,0 +1,43 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+const projects = [
+  {
+    title: 'DevTools CLI',
+    description: 'A command-line toolkit for automating common development workflows. Handles project scaffolding, dependency audits, and deployment pipelines.',
+    tech: ['Rust', 'CLI', 'Shell'],
+    github: 'https://github.com/alexayl/devtools-cli',
+  },
+  {
+    title: 'Realtime Dashboard',
+    description: 'Live-updating analytics dashboard with WebSocket connections and server-sent events. Built for monitoring distributed systems.',
+    tech: ['TypeScript', 'React', 'WebSockets'],
+    github: 'https://github.com/alexayl/realtime-dashboard',
+    demo: 'https://example.com/dashboard',
+  },
+  {
+    title: 'Markdown Engine',
+    description: 'Fast, extensible markdown parser with custom syntax extensions. Supports plugins for diagrams, math, and interactive code blocks.',
+    tech: ['Go', 'WASM', 'Markdown'],
+    github: 'https://github.com/alexayl/markdown-engine',
+  },
+];
+---
+
+<section id="projects" class="section">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="projects__grid">
+      {projects.map((project) => <ProjectCard {...project} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects__grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+</style>
