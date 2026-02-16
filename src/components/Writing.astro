@@ -92,4 +92,15 @@ const posts = (await getCollection('writing')).sort(
     font-size: 0.95rem;
     opacity: 0.7;
   }
+
+  @media (max-width: 600px) {
+    .writing__item a {
+      grid-template-columns: 1fr;
+    }
+
+    .writing__date {
+      grid-row: auto;
+      grid-column: 1;
+    }
+  }
 </style>

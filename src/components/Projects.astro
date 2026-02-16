@@ -3,23 +3,35 @@ import ProjectCard from './ProjectCard.astro';
 
 const projects = [
   {
-    title: 'DevTools CLI',
-    description: 'A command-line toolkit for automating common development workflows. Handles project scaffolding, dependency audits, and deployment pipelines.',
-    tech: ['Rust', 'CLI', 'Shell'],
-    github: 'https://github.com/alexayl/devtools-cli',
+    title: 'SlayterHIL',
+    description: 'Started and led development of a hardware-in-the-loop test system (with custom \
+                  physics engine) for a co-designed drone flight controller.',
+    tech: ['Embedded Systems', 'Zephyr RTOS', 'Python', 'C++', 'Docker', 'Flight control'],
+    github: 'https://github.com/embedded-purdue/slayterHIL',
   },
   {
-    title: 'Realtime Dashboard',
-    description: 'Live-updating analytics dashboard with WebSocket connections and server-sent events. Built for monitoring distributed systems.',
-    tech: ['TypeScript', 'React', 'WebSockets'],
-    github: 'https://github.com/alexayl/realtime-dashboard',
-    demo: 'https://example.com/dashboard',
+    title: 'DoodleBot',
+    description: 'Your complete autonomous whiteboard management solution.',
+    tech: ['Embedded Systems', 'Zephyr RTOS', 'C', 'C++', 'Bluetooth', 'Computer Vision'],
+    github: 'https://github.com/alexayl/doodle_bot',
   },
   {
-    title: 'Markdown Engine',
-    description: 'Fast, extensible markdown parser with custom syntax extensions. Supports plugins for diagrams, math, and interactive code blocks.',
-    tech: ['Go', 'WASM', 'Markdown'],
-    github: 'https://github.com/alexayl/markdown-engine',
+    title: 'LSH: Lua Shell for Zephyr',
+    description: 'A Lua shell for Zephyr RTOS, enabling Lua scripting on embedded devices.',
+    tech: ['Zephyr RTOS', 'C', 'Lua'],
+    github: 'https://github.com/agguo/lsh',
+  },
+  {
+    title: 'stm32pong',
+    description: 'Pong game for the STM32F4 Discovery board using the HAL library and custom peripheral drivers.',
+    tech: ['C', 'Bare-metal'],
+    github: 'https://github.com/alexayl/stm32pong',
+  },
+  {
+    title: 'Zephyr Monorepo Template',
+    description: 'Clean starting point for Zephyr RTOS projects in a monorepo structure. Developed for use in SlayterHIL and DoodleBot.',
+    tech: ['Zephyr RTOS'],
+    github: 'https://github.com/alexayl/zephyr_monorepo_template',
   },
 ];
 ---
